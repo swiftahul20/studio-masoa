@@ -1,32 +1,172 @@
+"use client";
+
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+
+const menuLinks = [
+  { label: "Intro", href: "#intro" },
+  { label: "Services", href: "#services" },
+  { label: "Work", href: "#work" },
+  { label: "Enquire", href: "#enquiry" },
+];
+
 export function Header() {
+  const [isOpen, setIsOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const firstLinkRef = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    firstLinkRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        menuButtonRef.current?.focus();
+        return;
+      }
+
+      if (event.key !== "Tab" || !overlayRef.current) return;
+
+      const focusable = Array.from(
+        overlayRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled])',
+        ),
+      );
+      if (!focusable.length) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen]);
+
+  const closeMenu = (restoreFocus = false) => {
+    setIsOpen(false);
+    if (restoreFocus) {
+      requestAnimationFrame(() => menuButtonRef.current?.focus());
+    }
+  };
+
   return (
-    <header className="border-b border-brown/20">
-      <nav
-        className="mx-auto flex min-h-16 max-w-[1440px] items-center justify-between px-5 py-3 sm:px-8"
-        aria-label="Primary navigation"
-      >
-        <a
-          className="font-lovelace text-2xl leading-none"
-          href="#top"
-          aria-label="SM, back to top"
+    <>
+      <header className="floating-header">
+        <nav
+          className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-5 sm:px-8"
+          aria-label="Primary navigation"
         >
-          SM
-        </a>
-        <div className="flex items-center gap-1 sm:gap-4">
-          <a className="nav-link" href="#intro">
-            Intro
+          <a
+            className="font-lovelace text-2xl leading-none"
+            href="#top"
+            aria-label="SM, back to top"
+          >
+            SM
           </a>
-          <a className="nav-link" href="#services">
-            Services
-          </a>
-          <a className="nav-link" href="#work">
-            Work
-          </a>
-          <a className="nav-link" href="#enquiry">
-            Enquire
-          </a>
-        </div>
-      </nav>
-    </header>
+          <button
+            ref={menuButtonRef}
+            type="button"
+            className="menu-pill"
+            aria-expanded={isOpen}
+            aria-controls="site-menu"
+            onClick={() => setIsOpen(true)}
+          >
+            <span>Menu</span>
+            <span className="menu-pill-dot" aria-hidden="true" />
+          </button>
+        </nav>
+      </header>
+
+      <AnimatePresence>
+        {isOpen ? (
+          <m.div
+            ref={overlayRef}
+            id="site-menu"
+            className="menu-overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={reduceMotion ? undefined : { opacity: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.25 }}
+          >
+            <div className="menu-overlay-bar">
+              <a
+                className="font-lovelace text-2xl leading-none text-cream"
+                href="#top"
+                aria-label="SM, back to top"
+                onClick={() => closeMenu()}
+              >
+                SM
+              </a>
+              <button
+                type="button"
+                className="menu-pill menu-pill-cream"
+                onClick={() => closeMenu(true)}
+                aria-label="Close menu"
+              >
+                <span>Close</span>
+                <span className="menu-pill-dot" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="menu-overlay-content">
+              <nav className="menu-links" aria-label="Menu links">
+                {menuLinks.map((link, index) => (
+                  <a
+                    key={link.href}
+                    ref={index === 0 ? firstLinkRef : undefined}
+                    className="menu-link"
+                    href={link.href}
+                    onClick={() => closeMenu()}
+                  >
+                    <span className="menu-link-dot" aria-hidden="true" />
+                    <span>{link.label}</span>
+                  </a>
+                ))}
+              </nav>
+
+              <figure className="menu-preview">
+                <Image
+                  src="/images/hero-coast.jpg"
+                  alt=""
+                  width={1200}
+                  height={900}
+                  sizes="(max-width: 767px) 40vw, 28vw"
+                />
+              </figure>
+            </div>
+
+            <div className="menu-overlay-socials">
+              <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">
+                IG
+              </a>
+              <span aria-hidden="true">·</span>
+              <a href="https://www.whatsapp.com/" target="_blank" rel="noreferrer">
+                WhatsApp
+              </a>
+            </div>
+          </m.div>
+        ) : null}
+      </AnimatePresence>
+    </>
   );
 }

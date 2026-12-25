@@ -1,11 +1,19 @@
 export function Footer() {
   return (
-    <footer className="bg-cream">
-      <div className="mx-auto flex min-h-32 max-w-[1440px] flex-col justify-between gap-8 px-5 py-8 sm:px-8 md:flex-row md:items-end">
-        <a className="font-lovelace text-5xl" href="#top" aria-label="SM, back to top">
-          SM
-        </a>
-        <div className="flex flex-wrap gap-x-6 gap-y-3">
+    <footer className="bg-brown text-cream">
+      <div className="mx-auto max-w-[1440px] px-5 pt-16 sm:px-8 md:pt-20">
+        <div className="footer-top">
+          <p className="footer-statement font-lovelace">
+            Lorem ipsum,
+            <br />
+            <span>let’s talk <span className="footer-statement-dot" aria-hidden="true" /></span>
+          </p>
+          <a className="footer-back-to-top" href="#top">
+            Back to top <span aria-hidden="true">↑</span>
+          </a>
+        </div>
+
+        <div className="footer-links" aria-label="Social and contact links">
           <a
             className="footer-link"
             href="https://www.instagram.com/"
@@ -22,7 +30,18 @@ export function Footer() {
           >
             WhatsApp
           </a>
+          <a className="footer-link" href="mailto:hello@masoa.co">
+            Email
+          </a>
         </div>
+
+        <a
+          className="footer-wordmark font-lovelace"
+          href="#top"
+          aria-label="SM, back to top"
+        >
+          SM
+        </a>
       </div>
     </footer>
   );

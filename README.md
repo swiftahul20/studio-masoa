@@ -1,33 +1,50 @@
-# studioMASOA homepage concept
+# studioMASOA
 
-A responsive one-page concept for a boutique marketing studio, built with Next.js App Router, TypeScript, Tailwind CSS, and Framer Motion.
+A responsive, single-page portfolio concept for a boutique marketing studio. Built with Next.js App Router, React, TypeScript, Tailwind CSS, and Framer Motion.
 
-## Run locally
+## Getting started
+
+Requirements: Node.js 20.9 or later and npm.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`. Run `npm run lint` and `npm run build` to check the source and create a production build.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Decisions
+### Available scripts
 
-- The page uses an editorial layout with Lovelace for large display text and a system sans-serif for body copy. Lovelace is loaded locally from `fonts/`.
-- The palette follows the supplied moodboard. Cream and sage use the swatches rather than the mismatched labels shown on the board. Brown is `#684B3E`, darkened from the sampled `#725547` so small text also passes AA on the blue and taupe sections.
-- The brand dot is reserved for a section marker. The large `SM` wordmark is a text placeholder, not a final logo.
-- Motion is limited to the hero entrance, expandable service rows, and work tile hover/tap feedback. The page respects reduced-motion preferences.
-- The enquiry form validates fields in the browser and shows an explicit demo confirmation. It does not send or store form data.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Create a production build |
+| `npm run start` | Serve the production build locally |
 
-## Placeholders and assets
+Run `npm run build` before `npm run start`.
 
-Headings, project names, and descriptions are placeholders. The hero and sample project tiles use Unsplash stock photographs as visual concepts, not as evidence of client work. Each tile is labeled as a sample and stock image.
+## Page and interactions
 
-The starter SVG assets are unused. Footer links point to the Instagram and WhatsApp homepages because studio-specific profile URLs were not supplied.
+- The page includes a full-screen menu, hero, studio introduction, expandable services, selected work, enquiry form, and footer.
+- On larger screens, the work index updates a project preview; on mobile, projects are presented as swipeable cards.
+- The enquiry form validates in the browser and displays a demo confirmation. It does not send or store submissions.
+- Motion respects the user's reduced-motion preference.
+- Project names, descriptions, and some body copy are placeholders. The portfolio images are stock photography, not client work.
+
+## Brand assets and content
+
+- `public/images/logo-transparent.png` is used in the hero.
+- `public/images/logo-name-transparent.png` is used in the header and menu.
+- `public/images/logo-monogram-transparent.png` is used in the footer and as the source for `app/favicon.ico`.
+- `lib/content.ts` contains the service and work sample content. `lib/validate.ts` contains enquiry form validation.
+- The palette uses cream `#F8F3EF`, brown `#684B3E`, and supporting sage, taupe, blue, and green tones.
+
+The Instagram and WhatsApp links currently point to their general homepages. Replace them with studio profile URLs when available. The footer email is `hello@masoa.co`.
 
 ### Stock photo credits
 
-The images are local crops downloaded from Unsplash and selected to carry the moodboard's muted greens, stone, sand, and warm neutrals. The [Unsplash License](https://unsplash.com/license) allows commercial and noncommercial use without required attribution. Photographer credit is included here as a courtesy.
+Images are local crops downloaded from Unsplash and selected to carry the moodboard's muted greens, stone, sand, and warm neutrals. Attribution is included as a courtesy.
 
 - Hero coast, Andrew Charney: [photo-1496023328036-6792ef27a543](https://images.unsplash.com/photo-1496023328036-6792ef27a543)
 - Olive tree, Manu B: [photo-1631642055239-fef5903bcdcd](https://images.unsplash.com/photo-1631642055239-fef5903bcdcd)
@@ -35,18 +52,8 @@ The images are local crops downloaded from Unsplash and selected to carry the mo
 - Botanical backdrop, Ajit Singh: [photo-1610653216265-74079d187414](https://images.unsplash.com/photo-1610653216265-74079d187414)
 - Green lounge, Boshoku: [photo-1549814594-8da7f9effb61](https://images.unsplash.com/photo-1549814594-8da7f9effb61)
 
-## Fonts and licensing
+## Fonts and publishing
 
-The `trial/` font files are local trial files and are excluded from Git. The two Lovelace files used by the app are also kept local in `fonts/` and excluded from Git. The owner confirmed the Lovelace web licence for the intended deployment. A fresh checkout still needs licensed Lovelace files at those paths to build. Satoshi and Open Sans files were not provided, so the body and accent styles use system sans-serif fallbacks.
+Lovelace is loaded locally from `fonts/Lovelace-Regular-TRIAL.ttf` and `fonts/Lovelace-Italic-TRIAL.ttf`. The `fonts/` and `trial/` directories are excluded from Git, so provide the licensed font files at the expected paths in any fresh checkout or deployment environment before building. Body and accent text use system sans-serif fallbacks.
 
-Deployment is paused at the owner's request. Confirm that the deployment checkout contains the licensed font files before publishing.
-
-## Local QA
-
-The production build and ESLint pass. A Lighthouse 12.8.2 audit of the updated local production build reported Performance 80, Accessibility 100, Best Practices 100, and SEO 100. This was one lab run on localhost, not field data or a Web Vitals result.
-
-Browser checks covered 360, 768, and 1440 pixel viewports with no horizontal overflow, all five images loading with alt text, eager/high-priority loading for the hero, lazy loading for work images, service accordion activation with Space, and valid form submission with Enter. Reduced-motion mode was enabled and respected. The form confirmation is a demo and sends nothing.
-
-## Reference note
-
-The moodboard's cream and sage hex labels do not match their displayed swatches. This concept uses the sampled swatch values: cream `#F8F3EF`, sage `#DBD7CB`. The brown token is adjusted as described above for text contrast.
+Before publishing, provide the licensed fonts, replace sample copy and stock imagery with final studio content, and connect the enquiry form to a submission service if enquiries need to be delivered.

@@ -74,11 +74,17 @@ export function Header() {
           aria-label="Primary navigation"
         >
           <a
-            className="font-lovelace text-2xl leading-none"
+            className="header-logo-link"
             href="#top"
-            aria-label="SM, back to top"
+            aria-label="studioMASOA, back to top"
           >
-            SM
+            <Image
+              src="/images/logo-name-transparent.png"
+              alt=""
+              width={540}
+              height={254}
+              className="header-logo"
+            />
           </a>
           <button
             ref={menuButtonRef}
@@ -110,12 +116,18 @@ export function Header() {
           >
             <div className="menu-overlay-bar">
               <a
-                className="font-lovelace text-2xl leading-none text-cream"
+                className="header-logo-link"
                 href="#top"
-                aria-label="SM, back to top"
+                aria-label="studioMASOA, back to top"
                 onClick={() => closeMenu()}
               >
-                SM
+                <Image
+                  src="/images/logo-name-transparent.png"
+                  alt=""
+                  width={540}
+                  height={254}
+                  className="menu-overlay-logo"
+                />
               </a>
               <button
                 type="button"

@@ -201,14 +201,6 @@ select {
   object-fit: cover;
 }
 
-.menu-preview-image {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
 .menu-overlay-socials {
   display: flex;
   align-items: center;
@@ -394,8 +386,6 @@ select {
 
 .hero-photo,
 .work-photo {
-  position: relative;
-  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -406,23 +396,8 @@ select {
   inset: 0;
 }
 
-.textured-image {
-  overflow: hidden;
-}
-
-.textured-image-source {
+.work-photo {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.image-paper-texture {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
 }
 
 .stock-photo-note {

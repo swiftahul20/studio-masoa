@@ -9,36 +9,40 @@ export const content = {
   ],
   work: [
     {
-      name: "Sample project one",
-      size: "large",
+      id: "sample-one",
+      title: "Sample project one",
+      category: "Social · Content",
+      description:
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor.",
       image: "/images/work-olive-tree.jpg",
       alt: "An olive tree in a dry grassy field beneath a muted sky",
-      width: 1200,
-      height: 900,
     },
     {
-      name: "Sample project two",
-      size: "narrow",
+      id: "sample-two",
+      title: "Sample project two",
+      category: "Brand strategy",
+      description:
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer tincidunt.",
       image: "/images/work-staircase.jpg",
       alt: "A warm stone staircase with a simple ceramic vase",
-      width: 900,
-      height: 1200,
     },
     {
-      name: "Sample project three",
-      size: "wide",
+      id: "sample-three",
+      title: "Sample project three",
+      category: "Campaign",
+      description:
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean massa.",
       image: "/images/work-botanical.jpg",
       alt: "Dark green leaves framing a textured cream backdrop",
-      width: 1200,
-      height: 800,
     },
     {
-      name: "Sample project four",
-      size: "small",
+      id: "sample-four",
+      title: "Sample project four",
+      category: "Content",
+      description:
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cum sociis natoque penatibus.",
       image: "/images/work-lounge.jpg",
       alt: "A brown leather lounge chair beside a green plant",
-      width: 1000,
-      height: 1000,
     },
   ],
 };

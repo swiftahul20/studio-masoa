@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import Image from "next/image";
+import { TexturedImage } from "@/components/TexturedImage";
 import { useEffect, useRef, useState } from "react";
 
 const menuLinks = [
@@ -145,12 +145,13 @@ export function Header() {
               </nav>
 
               <figure className="menu-preview">
-                <Image
+                <TexturedImage
                   src="/images/hero-coast.jpg"
                   alt=""
                   width={1200}
                   height={900}
                   sizes="(max-width: 767px) 40vw, 28vw"
+                  className="menu-preview-image"
                 />
               </figure>
             </div>

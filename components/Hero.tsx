@@ -1,7 +1,7 @@
 "use client";
 
 import { m, useReducedMotion } from "framer-motion";
-import Image from "next/image";
+import { TexturedImage } from "@/components/TexturedImage";
 
 export function Hero() {
   const reduceMotion = useReducedMotion();
@@ -33,7 +33,7 @@ export function Hero() {
       </m.div>
 
       <figure className="hero-visual">
-        <Image
+        <TexturedImage
           src="/images/hero-coast.jpg"
           alt="A quiet sandy shore beneath muted green coastal hills"
           width={1200}

@@ -1,8 +1,8 @@
 "use client";
 
 import { content } from "@/lib/content";
+import { TexturedImage } from "@/components/TexturedImage";
 import { m, useReducedMotion } from "framer-motion";
-import Image from "next/image";
 
 export function Work() {
   const reduceMotion = useReducedMotion();
@@ -38,7 +38,7 @@ export function Work() {
                 whileTap={reduceMotion ? undefined : { scale: 1.015 }}
                 transition={{ duration: reduceMotion ? 0 : 0.25 }}
               >
-                <Image
+                <TexturedImage
                   src={project.image}
                   alt={project.alt}
                   width={project.width}

@@ -54,6 +54,6 @@ Images are local crops downloaded from Unsplash and selected to carry the moodbo
 
 ## Fonts and publishing
 
-Lovelace is loaded locally from `fonts/Lovelace-Regular-TRIAL.ttf` and `fonts/Lovelace-Italic-TRIAL.ttf`. The `fonts/` and `trial/` directories are excluded from Git, so provide the licensed font files at the expected paths in any fresh checkout or deployment environment before building. Body and accent text use system sans-serif fallbacks.
+Lovelace is loaded locally from the included `fonts/Lovelace-Regular-TRIAL.ttf` and `fonts/Lovelace-Italic-TRIAL.ttf` files. Other font files in `trial/` are excluded from Git. Body and accent text use system sans-serif fallbacks. Confirm the Lovelace web license covers distribution and deployment before publishing.
 
-Before publishing, provide the licensed fonts, replace sample copy and stock imagery with final studio content, and connect the enquiry form to a submission service if enquiries need to be delivered.
+Before publishing, replace sample copy and stock imagery with final studio content, and connect the enquiry form to a submission service if enquiries need to be delivered.

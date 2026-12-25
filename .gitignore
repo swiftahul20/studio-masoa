@@ -40,9 +40,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Local trial fonts
+# Unused local trial fonts
 /trial/
-/fonts/
 
 # Local agent guidance and project briefs
 /.agents/

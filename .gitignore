@@ -44,6 +44,6 @@ next-env.d.ts
 /trial/
 /fonts/
 
-# Local agent guidance and project plan
+# Local agent guidance and project briefs
 /.agents/
-/studiomasoa-plan.md
+/studiomasoa-*.md

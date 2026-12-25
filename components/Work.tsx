@@ -22,7 +22,7 @@ export function Work() {
       className="bg-cream text-brown"
       aria-labelledby="work-heading"
     >
-      <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 md:py-28">
+      <div className="mx-auto max-w-[1440px] px-5 pb-20 pt-10 sm:px-8 md:pb-28 md:pt-16">
         <div className="mb-10 grid gap-8 md:grid-cols-[0.7fr_1.3fr]">
           <p className="font-accent text-sm uppercase tracking-[0.08em]">
             02 / Selected work

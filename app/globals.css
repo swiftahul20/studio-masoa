@@ -74,7 +74,8 @@ select {
 }
 
 .h1-editorial {
-  letter-spacing: -0.099em;
+  letter-spacing: -0.04em;
+  word-spacing: 0.04em;
   line-height: 0.82;
 }
 
@@ -239,7 +240,7 @@ select {
   display: inline-block;
   width: 0.09em;
   height: 0.09em;
-  margin-left: 0.08em;
+  margin-left: 0.03em;
   border-radius: 50%;
   background: var(--cream);
   vertical-align: 0.08em;
@@ -276,7 +277,9 @@ select {
 }
 
 .footer-wordmark {
-  display: block;
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
   height: 0.78em;
   overflow: hidden;
   font-size: clamp(9rem, 28vw, 27rem);
@@ -284,6 +287,10 @@ select {
   letter-spacing: -0.09em;
   white-space: nowrap;
   user-select: none;
+}
+
+.footer :focus-visible {
+  outline-color: var(--cream);
 }
 
 @media (min-width: 768px) {
@@ -333,6 +340,12 @@ select {
   min-width: 0;
   overflow: hidden;
   background: var(--taupe);
+}
+
+@media (min-width: 768px) {
+  .hero-visual {
+    align-self: end;
+  }
 }
 
 .hero-photo {
@@ -478,7 +491,7 @@ select {
 }
 
 .work-desktop-layout {
-  grid-template-columns: minmax(15rem, 0.85fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(15rem, 1fr) minmax(0, min(52vw, 58svh));
   align-items: start;
   gap: clamp(1.5rem, 5vw, 5rem);
 }
@@ -537,7 +550,7 @@ select {
 }
 
 .work-preview-media {
-  width: min(100%, 52svh);
+  width: 100%;
   aspect-ratio: 4 / 5;
   margin-inline: auto;
   border-radius: 50% 50% 0 0 / 11% 11% 0 0;
@@ -661,8 +674,8 @@ select {
 }
 
 .enquiry-optional {
-  display: inline-block;
-  margin-inline: 0.3em;
+  display: block;
+  margin-top: 0.15rem;
   font-family: "Satoshi", "Trebuchet MS", Arial, sans-serif;
   font-size: 0.875rem;
   line-height: 1.4;
@@ -745,11 +758,21 @@ select {
   margin: 0 0 1.25rem;
 }
 
+.enquiry-message-prompt {
+  margin-top: 1.6rem;
+}
+
+.enquiry-actions {
+  display: flex;
+  width: min(100%, 38rem);
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+}
+
 .submit-button {
   min-height: 44px;
-  margin-top: 1.5rem;
   border: 1px solid var(--brown);
-  border-radius: 0;
+  border-radius: 999px;
   background: var(--brown);
   color: var(--cream);
   padding: 0.75rem 1.25rem;
@@ -766,7 +789,6 @@ select {
 .enquiry-submit {
   display: block;
   min-width: 7rem;
-  margin-left: auto;
   font-family: "Satoshi", "Trebuchet MS", Arial, sans-serif;
   cursor: pointer;
 }
@@ -794,6 +816,12 @@ select {
 }
 
 @media (max-width: 767px) {
+  .floating-header .menu-pill {
+    position: fixed;
+    top: calc(1.25rem + env(safe-area-inset-top));
+    right: clamp(1.25rem, 4vw, 2rem);
+  }
+
   .enquiry-sentence {
     margin-bottom: 0.85rem;
   }
@@ -809,12 +837,25 @@ select {
     width: 100%;
   }
 
+  .enquiry-answer input[name="brand"],
+  .enquiry-answer input[name="email"] {
+    width: 100%;
+  }
+
   .enquiry-optional {
-    margin: 0.2rem 0 0.25rem;
+    margin-top: 0.15rem;
   }
 
   .enquiry-message-answer {
     margin-top: 0;
+  }
+
+  .enquiry-actions {
+    width: 100%;
+  }
+
+  .enquiry-submit {
+    width: 100%;
   }
 }
 

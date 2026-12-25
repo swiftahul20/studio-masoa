@@ -6,7 +6,7 @@ export function Footer() {
           <p className="footer-statement font-lovelace">
             Lorem ipsum,
             <br />
-            <span>let’s talk <span className="footer-statement-dot" aria-hidden="true" /></span>
+            <span>let’s talk<span className="footer-statement-dot" aria-hidden="true" /></span>
           </p>
           <a className="footer-back-to-top" href="#top">
             Back to top <span aria-hidden="true">↑</span>
@@ -40,7 +40,8 @@ export function Footer() {
           href="#top"
           aria-label="SM, back to top"
         >
-          SM
+          <span>S</span>
+          <span>M</span>
         </a>
       </div>
     </footer>

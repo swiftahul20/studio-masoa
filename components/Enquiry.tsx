@@ -119,7 +119,6 @@ export function Enquiry() {
                       </span>
                     )}
                   </span>
-                  .
                 </p>
 
                 <p className="enquiry-sentence">
@@ -138,9 +137,8 @@ export function Enquiry() {
                         updateField("brand", event.target.value)
                       }
                     />
+                    <span className="enquiry-optional">optional</span>
                   </span>
-                  <span className="enquiry-optional">(optional)</span>
-                  .
                 </p>
 
                 <p className="enquiry-sentence enquiry-service-prompt">
@@ -246,12 +244,13 @@ export function Enquiry() {
                       </span>
                     )}
                   </span>
-                  .
                 </p>
 
-                <button className="submit-button enquiry-submit" type="submit">
-                  Send <span aria-hidden="true">•</span>
-                </button>
+                <div className="enquiry-actions">
+                  <button className="submit-button enquiry-submit" type="submit">
+                    Send <span aria-hidden="true">•</span>
+                  </button>
+                </div>
               </m.form>
             )}
           </AnimatePresence>

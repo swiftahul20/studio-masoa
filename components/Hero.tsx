@@ -9,11 +9,11 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-[1440px] grid-rows-[auto_1fr] gap-5 px-5 py-5 sm:px-8 md:grid-cols-[minmax(0,0.72fr)_minmax(320px,1.28fr)] md:grid-rows-1"
+      className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-[1440px] grid-rows-[auto_1fr] gap-5 px-5 pb-5 pt-[calc(6rem_+_env(safe-area-inset-top))] sm:px-8 md:grid-cols-[minmax(0,0.72fr)_minmax(320px,1.28fr)] md:grid-rows-1 md:py-5"
       aria-labelledby="hero-heading"
     >
       <m.div
-        className="flex flex-col justify-between py-3 md:py-8"
+        className="flex flex-col justify-between gap-4 py-3 md:py-8"
         initial={reduceMotion ? false : { opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: reduceMotion ? 0 : 0.7, ease: "easeOut" }}

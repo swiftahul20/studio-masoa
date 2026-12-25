@@ -445,52 +445,156 @@ select {
   transform-origin: center;
 }
 
-.form-field {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.form-field label {
-  font-family: "Arial Narrow", "Trebuchet MS", sans-serif;
-  font-size: 0.875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.form-field label span {
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.form-field input,
-.form-field select,
-.form-field textarea {
-  width: 100%;
-  min-height: 44px;
-  border: 1px solid var(--brown);
-  border-radius: 0;
-  background: var(--cream);
+.enquiry-form {
+  margin-top: 2.5rem;
+  max-width: 52rem;
   color: var(--brown);
-  padding: 0.75rem;
+  font-family: "Satoshi", "Trebuchet MS", Arial, sans-serif;
 }
 
-.form-field textarea {
-  min-height: 9rem;
+.enquiry-sentence {
+  margin: 0 0 1.1rem;
+  font-family: var(--font-lovelace), Georgia, serif;
+  font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+  line-height: 1.45;
+}
+
+.enquiry-answer {
+  display: inline-flex;
+  max-width: 100%;
+  flex-direction: column;
+  vertical-align: baseline;
+  margin-inline: 0.15em;
+}
+
+.enquiry-answer input,
+.enquiry-answer textarea {
+  display: block;
+  min-width: 0;
+  border: 0;
+  border-bottom: 1px solid var(--brown);
+  border-radius: 0;
+  background: transparent;
+  color: var(--brown);
+  font-family: "Satoshi", "Trebuchet MS", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.4;
+  padding: 0.4rem 0.15rem 0.3rem;
+  transition: border-color 150ms ease, border-width 150ms ease;
+}
+
+.enquiry-answer input {
+  width: 12ch;
+  min-height: 44px;
+}
+
+.enquiry-answer input[name="brand"] {
+  width: 14ch;
+}
+
+.enquiry-answer input[name="email"] {
+  width: 21ch;
+}
+
+.enquiry-answer textarea {
+  width: min(100%, 38rem);
+  min-height: 5rem;
   resize: vertical;
 }
 
-.form-field [aria-invalid="true"] {
-  border-width: 2px;
-  border-color: #712f2f;
+.enquiry-answer input:focus,
+.enquiry-answer textarea:focus {
+  border-bottom: 2px solid #4f362b;
+  outline-offset: 2px;
 }
 
-.field-error {
+.enquiry-answer [aria-invalid="true"] {
+  border-bottom-color: #712f2f;
+}
+
+.enquiry-optional {
+  display: inline-block;
+  margin-inline: 0.3em;
+  font-family: "Satoshi", "Trebuchet MS", Arial, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.letter-error {
+  display: block;
   color: #712f2f;
+  font-family: "Satoshi", "Trebuchet MS", Arial, sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   line-height: 1.4;
+}
+
+.service-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.25rem 0 0.5rem;
+  padding: 0;
+  border: 0;
+}
+
+.service-option {
+  display: inline-flex;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.service-option-label {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.55rem;
+  border: 1px solid var(--brown);
+  border-radius: 999px;
+  padding: 0.55rem 0.85rem;
+  font-family: "Satoshi", "Trebuchet MS", Arial, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.service-options[aria-invalid="true"] .service-option-label {
+  border-color: #712f2f;
+}
+
+.service-option-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  flex: 0 0 auto;
+  border: 1px solid var(--brown);
+  border-radius: 50%;
+}
+
+.service-radio:checked + .service-option-label {
+  background: var(--cream);
+}
+
+.service-radio:checked + .service-option-label .service-option-dot {
+  background: var(--brown);
+}
+
+.service-radio:focus-visible + .service-option-label {
+  outline: 3px solid var(--brown);
+  outline-offset: 3px;
+}
+
+.service-option:hover .service-option-label {
+  background: rgba(248, 243, 239, 0.6);
+}
+
+.service-option:active .service-option-label {
+  background: var(--cream);
+}
+
+.enquiry-message-answer {
+  display: flex;
+  width: 100%;
+  margin: 0 0 1.25rem;
 }
 
 .submit-button {
@@ -511,12 +615,59 @@ select {
   background: #4c392f;
 }
 
-.demo-confirmation {
+.enquiry-submit {
+  display: block;
+  min-width: 7rem;
+  margin-left: auto;
+  font-family: "Satoshi", "Trebuchet MS", Arial, sans-serif;
+  cursor: pointer;
+}
+
+.enquiry-submit span {
+  margin-left: 0.25rem;
+}
+
+.enquiry-thanks {
   margin-top: 1.25rem;
-  border-left: 4px solid var(--brown);
-  background: rgba(248, 243, 239, 0.7);
-  padding: 1rem;
-  font-weight: 700;
+  max-width: 34rem;
+  background: var(--cream);
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.enquiry-thanks h3 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+}
+
+.enquiry-thanks p {
+  margin: 0;
+  font-family: "Satoshi", "Trebuchet MS", Arial, sans-serif;
+}
+
+@media (max-width: 767px) {
+  .enquiry-sentence {
+    margin-bottom: 0.85rem;
+  }
+
+  .enquiry-answer {
+    display: flex;
+    width: 100%;
+    margin: 0.2rem 0 0.25rem;
+  }
+
+  .enquiry-answer input,
+  .enquiry-answer textarea {
+    width: 100%;
+  }
+
+  .enquiry-optional {
+    margin: 0.2rem 0 0.25rem;
+  }
+
+  .enquiry-message-answer {
+    margin-top: 0;
+  }
 }
 
 @media (max-width: 767px) {
